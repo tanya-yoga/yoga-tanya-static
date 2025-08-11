@@ -1,0 +1,47 @@
+<!doctype html><html lang="bg"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Блог — ЙОГА С ТАНЯ</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head><body>
+
+<header>
+  <div class="container header-inner">
+    <a href="/index.html" class="logo" style="font-weight:700">ЙОГА С ТАНЯ</a>
+    <nav>
+      <a href="/schedule.html">График</a>
+      <a href="/shop-ebook.html">Е-книга</a>
+      <a href="/blog.html">Блог</a>
+      <a href="/contact.html">Контакт</a>
+    </nav>
+    <div style="margin-left:auto">
+      <a class="btn btn-primary" href="/schedule.html">Запази място</a>
+    </div>
+  </div>
+</header>
+
+<div class="container" style="padding:40px 0">
+  <h1 style="font-size:32px;margin-bottom:16px">Блог</h1>
+  <div class="grid" id="posts"></div>
+</div>
+<script src="/assets/app.js"></script>
+<script>
+loadJSON('/data/posts.json').then(list=>{
+  const el = document.getElementById('posts');
+  list.forEach(p=>{
+    const a = document.createElement('a');
+    a.href = '/post.html?slug='+encodeURIComponent(p.slug);
+    a.className = 'card';
+    a.innerHTML = `<div style="font-weight:600">${p.title}</div><div class="meta">${p.excerpt}</div>`;
+    el.appendChild(a);
+  });
+});
+</script>
+
+<footer>
+  <div class="container inner">
+    © <span id="year"></span> ЙОГА С ТАНЯ · tanya7070gabi@gmail.com · 00359896821540
+    <script>document.getElementById('year').textContent = new Date().getFullYear()</script>
+  </div>
+</footer>
+
+</body></html>

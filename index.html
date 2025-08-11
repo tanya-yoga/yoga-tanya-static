@@ -1,0 +1,60 @@
+<!doctype html><html lang="bg"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ЙОГА С ТАНЯ</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head><body>
+
+<header>
+  <div class="container header-inner">
+    <a href="/index.html" class="logo" style="font-weight:700">ЙОГА С ТАНЯ</a>
+    <nav>
+      <a href="/schedule.html">График</a>
+      <a href="/shop-ebook.html">Е-книга</a>
+      <a href="/blog.html">Блог</a>
+      <a href="/contact.html">Контакт</a>
+    </nav>
+    <div style="margin-left:auto">
+      <a class="btn btn-primary" href="/schedule.html">Запази място</a>
+    </div>
+  </div>
+</header>
+
+<section class="container hero">
+  <div>
+    <h1 style="font-size:40px;line-height:1.1;margin-bottom:12px">ЙОГА С ТАНЯ – грижа за тяло и ум</h1>
+    <p class="meta" style="font-size:18px">Детска йога, хатха, антигравитационна и виняса флоу. Присъствено и онлайн.</p>
+    <div style="margin-top:16px;display:flex;gap:12px">
+      <a class="btn btn-primary" href="/schedule.html">Запази място</a>
+      <a class="btn btn-secondary" href="/shop-ebook.html">Купи е‑книга</a>
+    </div>
+  </div>
+  <div class="card">
+    <h2 style="font-size:20px;margin-bottom:8px">Предстоящи класове</h2>
+    <ul class="list" id="upcoming"></ul>
+    <div style="text-align:right;margin-top:8px"><a class="meta" href="/schedule.html">Виж целия график</a></div>
+  </div>
+</section>
+<script src="/assets/app.js"></script>
+<script>
+loadJSON('/data/sessions.json').then(list=>{
+  const up = document.getElementById('upcoming');
+  list.slice(0,2).forEach(s=>{
+    const a = document.createElement('a');
+    a.href = '/book.html?id='+encodeURIComponent(s.id);
+    a.className='card';
+    a.innerHTML = `<div style="font-weight:600">${s.type}</div>
+      <div class="meta">${s.when} • ${s.where}</div>
+      <div class="meta">${s.spots}</div>`;
+    const li = document.createElement('li'); li.appendChild(a); up.appendChild(li);
+  });
+});
+</script>
+
+<footer>
+  <div class="container inner">
+    © <span id="year"></span> ЙОГА С ТАНЯ · tanya7070gabi@gmail.com · 00359896821540
+    <script>document.getElementById('year').textContent = new Date().getFullYear()</script>
+  </div>
+</footer>
+
+</body></html>
